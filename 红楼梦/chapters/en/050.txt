@@ -1,0 +1,302 @@
+Chapter 50: At Reed Snow Hermitage They Vie in Linking Verses on the Scene; at Warm Fragrance Cove They Devise Spring Lantern Riddles
+
+Xue Baochai said, "Let's at least fix an order; let me write it out." So she had everyone draw lots to set the sequence. Xifeng said, "In that case I'll put in a line at the head." Everyone laughed. "Even better!" Baochai added a "Feng" above "Old Farmer of Rice-Fragrance," and Li Wan explained the topic to her. Xifeng thought a long while and laughed. "Don't laugh at me. I have only one coarse line and don't know the rest." "The coarser the better," everyone laughed. "Say it and go on with your proper business." "I think when it snows the north wind must blow. I heard the north wind all last night, so I have a line: 'All night the north wind blew hard.' Will that do?" Everyone looked at each other and smiled. "Though coarse, with nothing below it showing, this is just how skilled poets open. Not only good, but it leaves so much room for those after. Let this line be first; Old Farmer, write it down and continue." Xifeng drank two cups with Aunt Li and Ping'er and went off. So Li Wan wrote:
+
+All night the north wind blew hard — (Xifeng)
+Open the door, snow still drifting. (Li Wan, linking herself)
+Entering mud, I pity its purity; (Xiangling)
+Covering the ground, I cherish its jade. (Tanchun)
+It kindly adorns withered grass, (Li Qi)
+Heedless of fading reeds. (Li Wen)
+The village wine, priced high, is ripe; (Xiuyan)
+The year abundant, the mansions have grain aplenty. (Xiangyun)
+Reed ash stirs, flying in the pipes; (Baoqin)
+The sun returns, the Dipper's handle turns. (Daiyu)
+The cold hills have lost their green; (Baoyu)
+Frozen shores hear no tide. (Baochai)
+Easily it hangs on sparse willow boughs; (Li Wan)
+Hard to heap on torn plantain leaves. ...
+
+Let me give the text properly in order. The linked verse, as written by Li Wan, with each line's author:
+
+"All night the north wind blew hard" — (Xifeng)
+"Open the door, snow still drifting." — Li Wan
+"Entering mud, pity its pure white;" — Xiangling
+"Covering the ground, cherish its jade." — Tanchun
+"Kindly it honors withered grass," — Li Qi
+"Without intent adorns the wilted reeds." — Li Wen
+"Village brew, dear, is ripe;" — Xiuyan
+"The year plentiful, mansions rich in grain." — Xiangyun
+"Reed ash stirs, flies in the pipes;" — Baoqin
+"The sun returns, the Dipper's handle turns." — Daiyu
+"Cold hills have lost their green;" — Baoyu
+"Frozen shores hear no tide." — Baochai
+"Easy to hang on sparse willow boughs;" — Li Wan
+"Hard to heap on torn plantain leaves." — Xiuyan? 
+
+I'm muddling the attribution. Let me settle on the original order from the source text, which is clear:
+
+一夜北风紧(凤) / 开门雪尚飘(李纨) / 入泥怜洁白(香菱) / 匝地惜琼瑶(探春) / 有意荣枯草(李绮) / 无心饰萎苕(李纹) / 价高村酿熟(岫烟) / 年稔府粱饶(湘云) / 葭动灰飞管(宝琴) / 阳回斗转杓(黛玉) / 寒山已失翠(宝玉) / 冻浦不闻潮(宝钗) / 易挂疏枝柳(李纨?) …
+
+Actually the source format is "line, 〈next person〉 道:" — the speaker announced after each line is the next person. So "一夜北风紧，自己联道：开门雪尚飘" means Xifeng wrote line 1, Li Wan (herself) line 2. "入泥怜洁白，香菱道：匝地惜琼瑶" means line 3 by Li Wan? No: "开门雪尚飘。入泥怜洁白，香菱道" — the name after a line indicates who says the next line. So line 3 "入泥怜洁白" is by Li Wan? Hmm: "自己联道：开门雪尚飘。入泥怜洁白，香菱道：匝地惜琼瑶。" Li Wan (自己) links: "开门雪尚飘。入泥怜洁白," (two lines, a couplet by Li Wan: line 2 and 3), then Xiangling: "匝地惜琼瑶。有意荣枯草," then Tanchun: "无心饰萎苕。价高村酿熟," then Li Qi: "年稔府粱饶。葭动灰飞管," then Li Wen: "阳回斗转杓。寒山已失翠," then Xiuyan: "冻浦不闻潮。易挂疏枝柳," then Xiangyun: "难堆破叶蕉。麝煤融宝鼎," then Baoqin: "绮袖笼金貂。光夺窗前镜," then Daiyu: "香粘壁上椒。斜风仍故故," then Baoyu: "清梦转聊聊。何处梅花笛？" then Baochai: "谁家碧玉箫？鳌愁坤轴陷," then (Li Wan said she'd go check wine) Baoqin continues: "龙鬪阵云销。野岸回孤棹," etc.
+
+Good; I need to translate the poem in full without attribution detail necessarily. I'll present as continuous verse with speaker notes minimal. I should not include attribution to avoid the confusion; but the original text includes speaker names inline. I'll render the poem as a plain run of lines and note speakers loosely in prose. Simpler: list the poem lines as a verse block without names, with the prose between. Fine.
+
+I've already drafted a mess in the heredoc? No — I haven't run it yet; that text is still in my thinking... Actually I started composing in the tool call? No, the above "Let me give the text properly" is in my output text, not yet a tool call. Hmm, I've written text outside a tool call, which would be shown to the user. Unfortunate, but proceed: make the tool call now with clean content. Keep it concise-ish.
+
+
+<invoke name="Bash">
+<parameter name="command">cd /home/user/dummynovels/红楼梦/chapters && cat > en/050.txt <<'EOF'
+Chapter 50: At Reed Snow Hermitage They Vie in Linking Verses on the Scene; at Warm Fragrance Cove They Devise Spring Lantern Riddles
+
+Xue Baochai said, "Let's at least fix an order; let me write it out." So she had everyone draw lots to set the sequence. Xifeng said, "In that case I'll put in a line at the head." Everyone laughed. "Even better!" Baochai added a "Feng" above "Old Farmer of Rice-Fragrance," and Li Wan explained the topic to her. Xifeng thought a long while and laughed. "Don't laugh at me. I have only one coarse line and don't know the rest." "The coarser the better," everyone laughed. "Say it and go off to your proper business." "I think when it snows the north wind must blow. I heard the north wind all last night, so I have a line: 'All night the north wind blew hard.' Will that do?" Everyone looked at one another and smiled. "Though coarse, with nothing beneath it, this is just how skilled poets open. Not only good, it leaves so much room for those who follow. Let this line be first; Old Farmer, write it down and carry on." Xifeng drank two more cups with Aunt Li and Ping'er and left. Li Wan wrote it down, and the linking went on, the poets taking turns:
+
+All night the north wind blew hard;
+I open the door, the snow still drifting.
+Falling in mud, I pity its whiteness;
+Covering the ground, I cherish its jade.
+It kindly lends glory to withered grass,
+Without intent adorns the wilting reeds.
+The price is high, the village brew is ripe;
+The year plentiful, the mansions rich in grain.
+Reed ash stirs and flies in the pipes;
+The sun returns, the Dipper's handle turns.
+The cold hills have lost their green;
+Frozen shores hear no tide.
+Easily it hangs on sparse willow boughs;
+Hard it is to heap on torn plantain leaves.
+Musk-soot melts in the precious tripod;
+Embroidered sleeves wrap golden sable.
+Its light outshines the mirror at the window;
+Its chill clings to the pepper-plastered wall.
+The slanting wind still blows on purpose;
+A clear dream turns to idle drowsing.
+Whence comes the plum-blossom flute?
+Whose jade-green pipe sounds there?
+The great turtle grieves, the earth's axis sinks —
+
+Li Wan laughed, "I'll go see to the hot wine for you." Baochai bade Baoqin continue, but Xiangyun stood up and said:
+
+Dragons fight, the battle clouds dissolve.
+By the wild bank a lone oar turns back;
+
+Baoqin stood too and said:
+
+A chanting whip points to Ba Bridge.
+Bestowed furs: pity the garrison guards;
+
+Xiangyun would yield to no one, and no one else was as quick as she; all watched her brows lift as she straightened and said:
+
+Added wadding: think of those on corvée.
+Hollows and mounds judge safe from danger;
+
+Baochai praised her repeatedly and then linked:
+
+Branches fear to be shaken.
+Gleaming white, it lightly follows the steps;
+
+Daiyu hurriedly linked:
+
+Trim, trim, it dances to the waist.
+Boiled taro makes a fresh delight —
+
+As she spoke she pushed Baoyu to link. Baoyu had been watching Baochai, Baoqin and Daiyu fighting Xiangyun together, so amusing that he had no mind for linking; now, pushed by Daiyu, he linked:
+
+Scattered salt is an old ballad.
+A reed cape still moors for fishing —
+
+"Get down, you're useless and you hold me up," laughed Xiangyun. Baoqin linked:
+
+In the forest no axe, no woodcutter heard.
+Hidden elephants, a thousand peaks jut;
+
+Xiangyun quickly linked:
+
+A coiled snake, a path stretching far.
+Flowers, by chance, gather in the cold;
+
+Baochai and the others praised. Tanchun linked:
+
+Their color fears not the frost's fading.
+In a deep courtyard cold sparrows are startled;
+
+Xiangyun, thirsty, was drinking tea hurriedly when Xiuyan snatched the link:
+
+In empty hills an old owl weeps.
+Up and down the steps it follows;
+
+Xiangyun dropped her cup and linked:
+
+On the pond water it floats and drifts.
+It shines upon the clear dawn;
+
+Daiyu linked:
+
+Whirling, it enters the long night.
+Truly forgetting a three-foot chill,
+
+Xiangyun laughingly linked:
+
+Good omen relieves nine layers of drought.
+Who asks after those lying stiff?
+
+Baoqin laughed and linked:
+
+Wild wanderers gladly invite.
+The heavenly loom cuts silk white,
+
+Xiangyun said at once:
+
+The sea-market loses its mermaid gauze.
+Daiyu would not let her out and went on:
+
+Lonely it faces terraces and halls;
+
+Xiangyun linked:
+
+Poor and pure, it recalls a bamboo bowl.
+Baoqin, merciless, went on:
+
+Boiling tea, the ice slowly bubbles;
+
+Xiangyun, seeing how it went, delighted and laughing, linked:
+
+Warming wine, the leaves are hard to burn.
+Daiyu laughed:
+
+No broom: the mountain monk sweeps;
+
+Baoqin laughed:
+
+Buried zither: the child plucks.
+
+Xiangyun laughed doubled over and blurted a line; everyone asked "What did she say?" She shouted:
+
+In a stone tower a crane sleeps idly;
+
+Daiyu, clutching her chest laughing, cried aloud:
+
+On a brocade rug a cat is warm.
+Baoqin quickly laughed:
+
+The moon's cave tosses silver waves;
+
+Xiangyun linked:
+
+The rosy city hides its red banners.
+Daiyu laughed:
+
+Plum steeped in snow, its fragrance chewable;
+
+Baochai praised and linked:
+
+Bamboo drenched, drunkenness tempers it.
+Baoqin quickly said:
+
+Perhaps it wets the mandarin-duck belt;
+
+Xiangyun linked:
+
+At times it freezes the kingfisher hairpin.
+Daiyu said:
+
+Without wind it is still tender;
+
+Baoqin laughed and linked:
+
+Without rain it is still desolate.
+
+Xiangyun lay down, weak from laughing. Seeing the three vie so, the others forgot to write and only laughed. Daiyu pushed her to continue: "You too have a time when talent runs dry. Let me hear what more tongue-work you chew!" Xiangyun lay in Baochai's lap laughing. Baochai pushed her up: "If you can use up every rhyme of 'second xiao' I'll bow to you." "I'm not writing poetry, I'm fighting for my life," laughed Xiangyun. "Then you tell it," said the others. Tanchun had long reckoned no more lines would be hers and had written hers out: "It hasn't closed yet." Li Wan took it and linked:
+
+Wishing to record today's joy,
+
+and Li Qi closed with:
+
+We lean on verse to praise Shun and Yao.
+
+"Enough, enough," said Li Wan. "Though the rhyme isn't finished, forcing the leftover words would spoil it." They went through it carefully; Xiangyun had the most lines. "It's all thanks to that venison," everyone laughed.
+
+"Line by line it flows in one breath," laughed Li Wan, "only Baoyu has failed again." "I never could link verse; please bear with me," laughed Baoyu. "We can't bear with you every society," laughed Li Wan. "You said the rhyme was hard, then you messed up, then you can't link; today you'll be punished. I just saw the red plums at Green Lattice Convent are lovely and I want a branch for a vase. Miaoyu's character is hateful, I won't deal with her; so you're punished to fetch one." Everyone said it was an elegant, interesting punishment, and Baoyu was glad to go. "It's very cold outside," said Xiangyun and Daiyu together, "drink a cup of hot wine first." Xiangyun took up the pot, Daiyu passed a big cup and filled it. "If you drink our wine and can't fetch one, we'll double your penalty." Baoyu quickly drank and went off through the snow. Li Wan told someone to follow, but Daiyu stopped her: "No need; more people would spoil it." Li Wan nodded and ordered a beauty-shouldered vase brought with water for the plum. "When he's back we should chant the red plum," she laughed. "I'll write first," said Xiangyun. "Absolutely not today," said Baochai. "You'd grab all; the rest idle, no fun. And Baoyu will be punished; he said he can't link verse, so let him compose himself." "Exactly," said Daiyu. "I have another idea: since linking was not enough, let those who linked fewest write on the red plum." "Quite right," said Baochai. "Our Misses Xing and Li were wronged, and are guests too. Baoqin, Daiyu and Xiangyun grabbed a lot; let none of us write but the three." "Qi'er isn't strong either," said Li Wan, "so let Cousin Qin write." Baochai had to agree: "Use the three characters 'red plum blossom' as rhymes, each one seven-character regulated verse. Elder Cousin Xing writes 'red,' your elder Cousin Li 'plum,' Qin'er 'blossom.'" "I won't accept Baoyu being let off," said Li Wan. "I have a good topic for him," cried Xiangyun. "'Visiting Miaoyu to beg red plum,' wouldn't that be fun?" Everyone agreed it was.
+
+Before she finished, Baoyu came in grinning with a branch of red plum on his shoulder; the maids took it and put it in the vase. Everyone thanked him laughing. "Admire it now; I don't know how much effort it cost me." Tanchun passed a cup of warm wine, and maids took his straw cape and hat and brushed the snow off. Maids from each room brought clothing; Xiren sent a half-worn fox-fur jacket. Li Wan had a plate of steamed big taro, and two plates of mandarins, oranges and olives sent to Xiren. Xiangyun told Baoyu the topic and urged him. "Sisters, let me choose my own rhymes," said Baoyu. "Do as you like," they said.
+
+They looked at the plum. The branch was only two feet high, with a sideways bough five or six feet long, with small twigs forking, some like coiled dragons, some like stiff worms, some lone and sharp as brushes, some dense as a grove; the flowers spat rouge, their scent shamed orchids. All praised. Xiuyan, Li Wen and Baoqin had already composed theirs and wrote them out. In the order of "red plum blossom" they read:
+
+Chanting the Red Plum, rhyme "Red" — Xing Xiuyan
+
+The peach not yet fragrant, the apricot not yet red,
+Braving the cold it already smiles at the east wind.
+A soul flying to Yu Ridge, spring is hard to tell;
+Rosy clouds screen Luofu, the dream has not passed.
+Green calyxes add make-up, melting precious candles;
+The white fairy, supported drunk, rides a lingering rainbow.
+Seeing it, how can it be common color?
+Deep or pale, let it be in the ice and snow.
+
+Chanting the Red Plum, rhyme "Plum" — Li Wen
+
+The white plum lazily sings; the red plum is sung of,
+Flaunting beauty, she first greets drunken eyes.
+Cold cheeks' traces are all blood;
+A drunk heart without grief turns to ash.
+Having swallowed the cinnabar, her true bones changed;
+Slipped from Jade Pool, she shed her old womb.
+North and south of the river spring is brilliant;
+Tell the bees and butterflies not to suspect.
+
+Chanting the Red Plum, rhyme "Blossom" — Xue Baoqin
+
+Sparse are the boughs, vivid are the blossoms,
+Spring-dressed girls vie in splendor.
+In the quiet courtyard by the winding rail no snow remains;
+By flowing water in empty hills there is sunset glow.
+A secluded dream drifts cold with a red-sleeved flute;
+A wandering immortal's fragrance floats on a crimson-river raft.
+Her past life was surely planted at Jade Terrace;
+No more doubt of color, form, or difference.
+
+Everyone read and praised, and pointed to the last as better. Baoyu, seeing Baoqin youngest and quickest, was greatly amazed. Daiyu and Xiangyun poured a small cup and together toasted Baoqin. "Each of the three is good," laughed Baochai. "You two tease me every day; now you tease her." "Have you got yours?" Li Wan asked Baoyu. "I had one, but seeing those three I got frightened and forgot; let me think again." Xiangyun took a copper fire-chopstick and struck the hand-warmer: "I'm beating the drum; if the drum ends before you finish, you're punished." "I've got it," said Baoyu. Daiyu took up the brush: "You recite, I'll write." Xiangyun struck once: "First drum ends." "Got it; write," said Baoyu. They heard him recite:
+
+"The wine uncorked, the line not yet cut;"
+
+Daiyu wrote it and shook her head: "Opening's mediocre." "Quick!" said Xiangyun. "Seeking spring, asking the year-end, I reach Penglai;" Both nodded, "That has some meaning." "Not begging the dew in the Bodhisattva's vase, but for Chang'e, I beg plum beyond the rail." Daiyu wrote it and shook her head: "Just clever coincidence." Xiangyun hurried the second drum. Baoyu laughed: "Entering the world, I coldly lift red snow away; leaving dust, I cut fragrant purple cloud. Who pities my poet's thin shoulders gnarled? On my clothes still cling the moss of the Buddhist court."
+
+When Daiyu finished writing and they began to discuss it, several little maids ran in: "The Old Lady has come!" Everyone hurried out. "How come you're so cheerful?" As they spoke they saw from afar Grandmother Jia in a big cloak and squirrel muff, in a small bamboo sedan with a green-silk oil umbrella, Yuanyang, Hupo and five or six maids each holding an umbrella, surrounding the sedan. Li Wan and the others hastened to meet her, but Grandmother Jia ordered them to stop: "Just stay there." She came close and laughed: "I sneaked out without telling your mother-in-law or Xifeng. Sitting in a sedan in a snowfield is no matter; no need to have them trampling snow." They took her cloak and supported her, answering. In the room she first laughed, "What fine plum blossom! You know how to enjoy yourselves; I was right to come." Li Wan quickly had a big wolf-skin rug spread in the middle. Grandmother Jia sat. "Go on playing and eating. Since days are short I dare not nap at midday; I played mahjong a while and thought of you, and came to join in." Li Wan presented a hand-warmer, Tanchun brought a cup and chopsticks and poured warm wine for her. Grandmother Jia drank a sip and asked what was on a plate; they brought it: pickled quail. "That's fine; tear off a bit of leg." Li Wan agreed and asked for water to wash her hands and tore it herself. "Sit down and chat and laugh for me to hear; you too, Li Wan; act as if I hadn't come, or I'll go." Everyone sat in order, Li Wan moving to the bottom. Grandmother Jia asked what they'd been doing; poems, they said. "Instead of poems, make lantern riddles; good for fun in the first month." Everyone agreed. After a while she said, "It's damp here; don't sit long. Your fourth sister's place is warm; let's go see her painting and whether it'll be done by New Year." "How could it be done by year's end? Perhaps by next Dragon Boat," they laughed. "Heavens, it takes more work than building this Garden!"
+
+She got into the bamboo sedan again, all following, past Lotus Fragrance Pavilion, through a lane with gates east and west, whose stone plaques were carved: on the west gate outward "Piercing Clouds," inward "Crossing the Moon." In the middle they entered the south-facing main gate, and Grandmother Jia got down. Xichun came out to meet her. Through the inner corridor was Xichun's bedroom, with the lintel plaque "Warm Fragrance Cove." Maids lifted the scarlet felt curtains and a warm scent met their faces. Inside Grandmother Jia didn't sit but asked where the painting was. "The weather's cold and the glue is stiff; painting now might not look good, so I put it away," said Xichun. "I want it by year's end; don't be lazy, bring it out and paint quickly." As she spoke Xifeng came smiling in a purple sable jacket: "Old Ancestress told no one today and came secretly; I had a time finding you." Grandmother Jia was pleased: "I feared you'd be cold so I forbade anyone to tell you. You're a clever imp and found me anyway; filial piety isn't about this." "I didn't come from filial heart," laughed Xifeng. "I went to your place, silent as crows and sparrows, asked the maids, they wouldn't say, told me to look in the Garden. I was puzzled, then two or three nuns came and I understood: surely they came to bring the year-end petition or ask for the annual incense money; the Old Ancestress has many affairs at year's end and must have come to hide from creditors. I hurried to ask the nuns, and it was so; I gave them the annual allowance and they left. Now I report to Old Ancestress: the creditors are gone, you needn't hide. Tender wild pheasant is prepared for dinner; wait a bit and it'll be old." As she spoke, everyone laughed.
+
+Xifeng didn't wait for Grandmother Jia's word but had the sedan brought. Grandmother Jia, laughing, took Xifeng's hand and got in again, and with everyone they went out the lane's east gate laughing and talking. Looking around: everywhere powdered and silvered; suddenly they saw Baoqin in her wild-duck cloak standing on the hillside waiting far off, a maid behind her holding a vase of red plum. "Two are missing," they laughed, "and she's waiting here; she's been off getting plum." Grandmother Jia was delighted: "Look! On that slope, her figure, that robe, the plum behind: what does it look like?" "Like the 'Twin Beauties' by Qiu Shizhou in your room," they said. "How could that painting have this robe? And no one could be so lovely!" Before she finished, from behind Baoqin a person in a big red felt cloak appeared. "Who's that girl?" "We're all here; that's Baoyu," they laughed. "My eyes are worse and worse." As they spoke they reached them; indeed it was Baoyu and Baoqin. "I went to Green Lattice Convent again," Baoyu told Baochai and Daiyu. "Miaoyu sent each of you a branch of plum; I've sent them over." "Thank you for the trouble."
+
+Out of the Garden gate they came to Grandmother Jia's room; after dinner they chatted. Aunt Xue came: "What a great snow; I haven't come to greet the Old Lady all day. Isn't she out of spirits today? It's just right for enjoying snow." "Not at all; I found the girls and played awhile." "Last night I'd planned to borrow the Garden from my sister today and set two tables of plain wine to invite the Old Lady to admire snow, but you retired early; my daughter said you weren't well, so I didn't disturb. Had I known, I'd have invited." "This is only the first snow of the tenth month; many snowy days will come; spend then." "If so, my filial heart is sincere." "Aunt, don't forget," said Xifeng. "Weigh out fifty taels now and hand to me; when it snows I'll prepare wine, you needn't worry or forget." "Then Aunt gives her fifty taels; she and I each get twenty-five; on the snowy day I'll pretend to be unwell and slip by; Aunt needn't worry, and Feng and I get the real benefit." Xifeng clapped her hands: "Excellent, exactly my idea!" Everyone laughed. "Our house is wronged; we should invite Aunt; how could we spend her money? Not to say it, and you dare ask for fifty taels first, shameless!" "Our Old Ancestress is most perceptive. I tried; if Aunt were loose she'd give fifty to split with me. Now I guess it won't work, she turns around and uses me as the means and says these generous things. I won't ask Aunt for silver; I'll pay for the wine myself and invite the Old Ancestress, and add fifty taels of my own to honor her as a fine for meddling. All right?" Before she finished they were all laughing on the kang.
+
+Grandmother Jia then spoke of Baoqin breaking plum in the snow, lovelier than a painting, and asked in detail about her birth date and family. Aunt Xue guessed she meant to seek her for Baoyu. Though pleased in her heart, as she'd already been betrothed to the Mei family and Grandmother Jia hadn't said it plainly, she half-told: "A pity the child has no luck; her father died the year before last. She's seen a lot since small, traveling the mountains with her parents. Her father loved pleasure and with shops everywhere took the family: one year in this province, next half year in another, so five or six tenths of the empire she's walked. The year she was here, she was betrothed to Academician Mei's son, but her father died the next year, and her mother has phlegm sickness." Xifeng, without waiting, stamped her foot: "How unlucky! I was just about to play matchmaker, and she's betrothed." "Whom would you match?" "Old Ancestress doesn't mind; I saw those two as a pair; now she's promised, no use saying." Grandmother Jia understood Xifeng's meaning and, hearing she was promised, said no more. They chatted awhile and dispersed. A night passed.
+
+The next day the snow cleared. After the meal Grandmother Jia charged Xichun: "Cold or warm, paint; by year-end if it's truly impossible so be it. Above all quickly add yesterday's Qin'er and the maid with the plum, exactly as they were, not a stroke wrong." Xichun, though troubled, agreed. Everyone came to watch her paint; she only stared. "Let her think; we'll talk," said Li Wan. "Yesterday the Old Lady said make lantern riddles; at home Qi'er, Wen'er and I couldn't sleep, so I made two on the Four Books, and each of them made two." "Say them; we'll guess." "'Guanyin has no family tradition,'" said Li Wan, "a line from the Four Books." "'Rest in the highest good,'" said Xiangyun. "Think of the meaning of 'family tradition,'" said Baochai. "Ah, I see: 'though good, no proof,'" said Daiyu. "That's it." "'A pond of green grass: what green is it?'" "That must be 'rush and reed.'" "Wen'er's is 'The water flows cold from beside the rock,' guess an ancient person." "Shan Tao?" laughed Tanchun. "Yes." "Qi'er's is the character 'firefly'; guess a character." After a long time Baoqin said, "Perhaps 'flower'?" "Exactly." "How are firefly and flower related?" "Marvelous! Aren't fireflies born from grass?" They agreed it was good. "These are good but not to the Old Lady's taste; make simple things for common and refined alike." "I made a Dian Jiangchun, quite common, guess:
+
+Torn from stream and valley, 
+In the red dust it plays; what joy is there truly?
+Fame and gain are empty still,
+Its aftermath can't continue."
+
+Some guessed a monk, some a Taoist, some a puppeteer. Baoyu, after laughing awhile, said, "None; I've got it: a performing monkey." "Right." "The first lines are fine but how to explain the last?" "Doesn't every performing monkey have its tail cut?" Everyone laughed: "Even her riddles are sly and odd." "Yesterday Aunt said Cousin Qin has seen much and traveled many roads; you should make riddles; you write good poems; why not make a few for us?" Baoqin nodded smiling and went to think. Baochai had one too, reciting:
+
+Carved sandalwood, cut catalpa, layer on layer;
+Surely not piled up by a master craftsman.
+Though half the sky passed wind and rain,
+When did you hear a Buddhist bell? — guess an object.
+
+Baoyu also had one:
+
+Heaven and earth both vague and distant;
+Jade-bamboo joints pass, be careful.
+Phoenix voice, crane letter, must be gazed upon;
+Answer heaven with sighs.
+
+Daiyu also had one:
+
+What need to bind a swift steed with purple rope?
+Racing walls and moats, fierce in aspect.
+When the master points, wind and thunder stir;
+On the turtle's back, three mountains stand alone in name.
+
+Tanchun was about to recite hers when Baoqin came: "Since childhood I've seen many ancient sites. I picked ten places' ruins and wrote ten poems of nostalgia; though crude, they recall old events and secretly hide ten common objects. Sisters, please guess." "How clever; why not write them out for all to see?" To know what follows, listen to the next chapter.
