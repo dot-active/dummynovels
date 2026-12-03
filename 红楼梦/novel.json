@@ -1,12 +1,18 @@
 {
   "authorId": "user_3DOYTJsMkFldTx7u8pKILVi2Nnu",
-  "categories": ["romance"],
+  "categories": [
+    "romance"
+  ],
   "isAdult": false,
   "isFeatured": false,
   "autoTranslateLocales": [],
   "coverUrl": "",
   "status": "published",
   "locales": {
+    "zh-TW": {
+      "title": "紅樓夢",
+      "description": "《紅樓夢》是中國古典四大名著之一，清代曹雪芹所著（後四十回一般認為由高鶚續補）。小說以賈、史、王、薛四大家族的興衰為背景，圍繞賈寶玉、林黛玉、薛寶釵的愛情與婚姻悲劇，描繪了大觀園中眾多女子的命運，展現了封建社會末世的繁華與沒落。"
+    },
     "zh-CN": {
       "title": "红楼梦",
       "description": "《红楼梦》是中国古典四大名著之一，清代曹雪芹所著（后四十回一般认为由高鹗续补）。小说以贾、史、王、薛四大家族的兴衰为背景，围绕贾宝玉、林黛玉、薛宝钗的爱情与婚姻悲剧，描绘了大观园中众多女子的命运，展现了封建社会末世的繁华与没落。"
