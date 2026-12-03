@@ -1,0 +1,31 @@
+{
+  "authorId": "user_3DOYTJsMkFldTx7u8pKILVi2Nnu",
+  "categories": ["romance"],
+  "isAdult": false,
+  "isFeatured": false,
+  "autoTranslateLocales": [],
+  "coverUrl": "",
+  "status": "published",
+  "locales": {
+    "zh-CN": {
+      "title": "红楼梦",
+      "description": "《红楼梦》是中国古典四大名著之一，清代曹雪芹所著（后四十回一般认为由高鹗续补）。小说以贾、史、王、薛四大家族的兴衰为背景，围绕贾宝玉、林黛玉、薛宝钗的爱情与婚姻悲剧，描绘了大观园中众多女子的命运，展现了封建社会末世的繁华与没落。"
+    },
+    "en": {
+      "title": "Dream of the Red Chamber",
+      "description": "Dream of the Red Chamber, one of the Four Great Classical Novels of Chinese literature, was written by Cao Xueqin of the Qing dynasty (the last forty chapters are generally attributed to Gao E). Set against the rise and fall of the four great families of Jia, Shi, Wang and Xue, it follows the tragic love and marriage of Jia Baoyu, Lin Daiyu and Xue Baochai, and portrays the fates of the many young women of the Prospect Garden, revealing both the splendor and the decline of a feudal society in its twilight."
+    },
+    "es": {
+      "title": "Sueño en el Pabellón Rojo",
+      "description": "Sueño en el Pabellón Rojo, una de las cuatro grandes novelas clásicas chinas, fue escrita por Cao Xueqin durante la dinastía Qing (los últimos cuarenta capítulos suelen atribuirse a Gao E). Sobre el telón de fondo del auge y la caída de las cuatro grandes familias Jia, Shi, Wang y Xue, narra la trágica historia de amor y matrimonio de Jia Baoyu, Lin Daiyu y Xue Baochai, y retrata el destino de las muchas jóvenes del Jardín de la Gran Vista, mostrando el esplendor y el ocaso de una sociedad feudal en decadencia."
+    },
+    "ja": {
+      "title": "紅楼夢",
+      "description": "『紅楼夢』は中国四大古典名著の一つで、清代の曹雪芹の作（後四十回は高鶚の続作とされる）。賈・史・王・薛の四大家族の盛衰を背景に、賈宝玉、林黛玉、薛宝釵の恋愛と結婚の悲劇を軸として、大観園に暮らす多くの女性たちの運命を描き、封建社会末期の栄華と没落を映し出す。"
+    },
+    "ko": {
+      "title": "홍루몽",
+      "description": "《홍루몽》은 중국 4대 고전 명저 중 하나로, 청나라 조설근이 지었다(후반 40회는 고악이 이었다고 알려져 있다). 가·사·왕·설 네 대가문의 흥망을 배경으로 가보옥, 임대옥, 설보채의 사랑과 혼인의 비극을 중심에 놓고, 대관원 여인들의 운명을 그려 봉건 사회 말기의 영화와 몰락을 보여 준다."
+    }
+  }
+}
