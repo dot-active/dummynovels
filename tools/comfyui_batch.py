@@ -127,8 +127,8 @@ def main():
     ap.add_argument("script_md", help="宣传视频脚本.md")
     ap.add_argument("workflow", nargs="?", help="从 ComfyUI 导出的 API 格式工作流 JSON")
     ap.add_argument("--server", default="http://127.0.0.1:8188")
-    ap.add_argument("--width", type=int, default=1344, help="默认 1344（16:9）")
-    ap.add_argument("--height", type=int, default=768, help="默认 768（16:9）")
+    ap.add_argument("--width", type=int, help="默认 1344（16:9）；提示词写 9:16 时默认 768")
+    ap.add_argument("--height", type=int, help="默认 768（16:9）；提示词写 9:16 时默认 1344")
     ap.add_argument("--seed", type=int, default=20261126, help="起始种子，每张图 +1")
     ap.add_argument("--batch", type=int, default=1, help="每个镜头生成几张候选（默认 1）")
     ap.add_argument("--only", help="只生成这些镜头，例如 03,09,thumb")
@@ -143,6 +143,9 @@ def main():
         shots = [s for s in shots if s[0] in want]
     if not shots:
         sys.exit("没有找到任何提示词。")
+    vertical = sum("9:16" in p for _, p in shots) > len(shots) / 2   # 竖版脚本（Shorts／Reels）
+    a.width = a.width or (768 if vertical else 1344)
+    a.height = a.height or (1344 if vertical else 768)
     if a.list or not a.workflow:
         for name, p in shots:
             print(f"[{name}] {p}\n")
@@ -157,7 +160,9 @@ def main():
         sys.exit("找不到正向提示词节点。请把它的标题改成 POSITIVE（反向的改成 NEGATIVE）后重新导出。")
     print(f"正向提示词节点：{pos_id}　反向提示词节点：{neg_id or '（没有）'}")
 
-    prefix = a.prefix or Path(a.script_md).resolve().parent.name
+    md = Path(a.script_md).resolve()
+    prefix = a.prefix or (md.parent.name if md.stem == "宣传视频脚本" else f"{md.parent.name}_{md.stem}")
+    print(f"图片尺寸：{a.width}×{a.height}　输出文件夹：output/{prefix}/")
     client_id = str(uuid.uuid4())
     n = 0
     for name, prompt in shots:
