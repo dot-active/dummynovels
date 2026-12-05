@@ -39,6 +39,7 @@ def parse(text):
     items = []
     lines = [l.strip() for l in text.replace("\r", "").split("\n") if l.strip()]
     for pi, line in enumerate(lines):
+        line = re.sub(r"^([^\s【】：，。]{1,6})：\s*(?=【\1[|】])", "", line)   # 剧本式 "回囡：" 前缀与标签重复,不念
         pos = 0
         for m in TAG_RE.finditer(line):
             pre = line[pos:m.start()].strip()

@@ -1,8 +1,175 @@
 {
-  "_说明": "speaker 只能用 9 个预设之一: Aiden Dylan Eric Ono_Anna Ryan Serena Sohee Uncle_Fu Vivian。instruct 是该角色的基础语气,每句的【角色|情绪】会追加到后面。改音色只改这里。",
-  "旁白": {"speaker": "Uncle_Fu", "instruct": "用低沉、缓慢、略带紧张的语气讲述恐怖故事，吐字清晰。"},
-  "苏梦": {"speaker": "Vivian",   "instruct": "十六七岁的女高中生，声音清亮却很紧绷。"},
-  "肖津": {"speaker": "Serena",   "instruct": "四十多岁的女班主任，声音冷硬、干脆、不带感情。"},
-  "周东": {"speaker": "Dylan",    "instruct": "老实内向的男生，声音轻、语速慢。"},
-  "古晴": {"speaker": "Serena",   "instruct": "幽幽的少女声音，空灵、阴冷、气若游丝。"}
+ "_说明": "speaker 只能用 9 个预设之一: Aiden Dylan Eric Ono_Anna Ryan Serena Sohee Uncle_Fu Vivian。instruct 是该角色的基础语气,每句的【角色|情绪】会追加。想换声音只改这里;以后可加 ref_audio/ref_text 走克隆定音。",
+ "旁白": {
+  "speaker": "Uncle_Fu",
+  "instruct": "用低沉、缓慢、略带紧张的语气讲述恐怖故事，吐字清晰。"
+ },
+ "回囡": {
+  "speaker": "Serena",
+  "instruct": "三十岁左右的年轻女教师，声音温和清晰，遇事会发抖。"
+ },
+ "方楚楚": {
+  "speaker": "Serena",
+  "instruct": "三十岁左右的女人，声音平静克制，带着压抑多年的恨意。"
+ },
+ "翟佳": {
+  "speaker": "Vivian",
+  "instruct": "二十多岁的年轻女教师，声音轻柔，容易受惊。"
+ },
+ "苏梦": {
+  "speaker": "Vivian",
+  "instruct": "十六七岁的女高中生，声音清亮却很紧绷。"
+ },
+ "黄璐": {
+  "speaker": "Ono_Anna",
+  "instruct": "三十岁的瘦削女老师，声音细、略尖，神经质。"
+ },
+ "肖津": {
+  "speaker": "Sohee",
+  "instruct": "四十多岁的女班主任，声音冷硬、干脆、不带感情。"
+ },
+ "王秦": {
+  "speaker": "Serena",
+  "instruct": "五十岁左右的女化学老师，声音傲慢、尖刻。"
+ },
+ "朱华": {
+  "speaker": "Sohee",
+  "instruct": "三十多岁的女教师，声音谨慎、略带紧张。"
+ },
+ "马大花": {
+  "speaker": "Serena",
+  "instruct": "四十多岁的女班主任，嗓门大、泼辣、爱吼。"
+ },
+ "索鑫": {
+  "speaker": "Sohee",
+  "instruct": "四十岁的女数学老师，声音疲惫、胆小。"
+ },
+ "古晴": {
+  "speaker": "Ono_Anna",
+  "instruct": "幽幽的少女声音，空灵、阴冷、气若游丝。"
+ },
+ "方忘": {
+  "speaker": "Vivian",
+  "instruct": "十三四岁的女孩，声音清脆、安静、早熟。"
+ },
+ "老太太": {
+  "speaker": "Serena",
+  "instruct": "七十多岁的老太太，声音沙哑苍老、缓慢、阴森。"
+ },
+ "王萍": {
+  "speaker": "Sohee",
+  "instruct": "五十岁的女病人家属，声音低而温和。"
+ },
+ "陈夫人": {
+  "speaker": "Serena",
+  "instruct": "六十岁的老妇人，声音冷、尖刻、鄙夷。"
+ },
+ "女生甲": {
+  "speaker": "Vivian",
+  "instruct": "十五岁的女学生，声音轻快、八卦。"
+ },
+ "女生乙": {
+  "speaker": "Ono_Anna",
+  "instruct": "十五岁的女学生，声音轻快、爱吐槽。"
+ },
+ "学生": {
+  "speaker": "Vivian",
+  "instruct": "十五岁左右的学生，声音年轻、慌张。"
+ },
+ "女孩": {
+  "speaker": "Vivian",
+  "instruct": "十五岁左右的女孩，声音年轻。"
+ },
+ "童谣": {
+  "speaker": "Ono_Anna",
+  "instruct": "女孩的声音，天真又阴森，像唱童谣，一字一顿。"
+ },
+ "鬼影": {
+  "speaker": "Ono_Anna",
+  "instruct": "若有若无的女人声音，阴冷、飘忽。"
+ },
+ "吴宪": {
+  "speaker": "Dylan",
+  "instruct": "四十多岁的刑警队长，声音沉稳、干练，带烟嗓。"
+ },
+ "费强": {
+  "speaker": "Eric",
+  "instruct": "二十八岁的年轻警察，声音直爽、容易激动。"
+ },
+ "陈代鹏": {
+  "speaker": "Uncle_Fu",
+  "instruct": "六十岁的老校长，声音苍老、圆滑、官腔。"
+ },
+ "张遥": {
+  "speaker": "Ryan",
+  "instruct": "四十多岁的男教导主任，声音严厉、傲慢。"
+ },
+ "贾实": {
+  "speaker": "Aiden",
+  "instruct": "二十五岁的男历史老师，声音随意、带嘲讽。"
+ },
+ "杜大爷": {
+  "speaker": "Eric",
+  "instruct": "六十多岁的门卫大爷，声音沙哑、慢吞吞。"
+ },
+ "老乔": {
+  "speaker": "Ryan",
+  "instruct": "四十多岁的男人，声音焦急、粗哑。"
+ },
+ "刘半仙": {
+  "speaker": "Dylan",
+  "instruct": "六十岁的算命先生，声音油滑、神神叨叨。"
+ },
+ "李梁": {
+  "speaker": "Aiden",
+  "instruct": "三十岁的男人，声音温和、平淡。"
+ },
+ "金律师": {
+  "speaker": "Ryan",
+  "instruct": "四十岁的男律师，声音客气、沉稳、专业。"
+ },
+ "张奇": {
+  "speaker": "Aiden",
+  "instruct": "十六岁的男生，声音随意、懒散。"
+ },
+ "药星": {
+  "speaker": "Aiden",
+  "instruct": "十六岁的男生，声音内向、紧张，后来变冷。"
+ },
+ "周东": {
+  "speaker": "Dylan",
+  "instruct": "十六岁的老实男生，声音轻、语速慢、胆小。"
+ },
+ "常迪": {
+  "speaker": "Eric",
+  "instruct": "十六岁的男生，声音平淡、面无表情、阴郁。"
+ },
+ "园丁": {
+  "speaker": "Uncle_Fu",
+  "instruct": "低沉阴冷的男人，满意地自言自语。"
+ },
+ "男友": {
+  "speaker": "Aiden",
+  "instruct": "十七岁的男生，声音沉稳、认真。"
+ },
+ "工人": {
+  "speaker": "Eric",
+  "instruct": "四十岁的男工人，声音发抖、惊恐。"
+ },
+ "男人": {
+  "speaker": "Dylan",
+  "instruct": "四十多岁的男人，声音惊恐、哀求。"
+ },
+ "快递员": {
+  "speaker": "Ryan",
+  "instruct": "声音低沉含糊，像隔着口罩。"
+ },
+ "门卫": {
+  "speaker": "Eric",
+  "instruct": "五十岁的男门卫，声音平淡。"
+ },
+ "语文老师": {
+  "speaker": "Dylan",
+  "instruct": "四十岁的男老师，声音劝阻、无奈。"
+ }
 }
