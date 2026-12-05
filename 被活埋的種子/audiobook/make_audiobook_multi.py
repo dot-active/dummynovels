@@ -1,0 +1,213 @@
+# -*- coding: utf-8 -*-
+"""多角色有声小说生成器 (Qwen3-TTS 1.7B CustomVoice)
+
+标注格式(见 zh-CN/002.txt):
+    旁白不加标签;对白写成  【角色|情绪】“台词”
+    角色音色在 roles.json 里改;情绪是自由文字,会追加到该角色的 instruct 后面。
+
+用法:
+    python make_audiobook_multi.py zh-CN/002.txt            # 全章
+    python make_audiobook_multi.py zh-CN/002.txt --limit 6  # 只做前 6 段试听
+    python make_audiobook_multi.py zh-CN/002.txt --dry-run  # 只解析,不加载模型
+    python make_audiobook_multi.py zh-CN/002.txt --check ../chapters/zh-CN/002.txt   # 校验标注后正文与原文一致
+输出: <txt 同目录>/<名字>_audio/<名字>.wav / .mp3 / .srt
+"""
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, wave
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+HERE = Path(__file__).resolve().parent
+COMFY_ROOT = Path(os.environ.get("COMFY_ROOT", r"C:\Users\trebl\AppData\Local\Comfy-Desktop"))
+PLUGIN_DIR = COMFY_ROOT / "ComfyUI-Installs/ComfyUI/ComfyUI/custom_nodes/ComfyUI-QwenTTS"
+MODEL_DIR = COMFY_ROOT / "ComfyUI-Shared/models/TTS/Qwen3-TTS"
+
+LANGUAGE = "chinese"
+MAX_CHARS = 90
+GAP_SAME, GAP_SWITCH, GAP_PARA, GAP_TITLE = 0.20, 0.35, 0.80, 1.40
+NARRATOR = "旁白"
+
+TAG_RE = re.compile(r"【([^|】]+)(?:\|([^】]*))?】\s*[“\"]([^”\"]*)[”\"]")
+SENT_RE = re.compile(r"[^。！？!?…；;\n]+[。！？!?…；;]*[”’」』）)]*|[。！？!?…]+")
+
+
+def parse(text):
+    """返回 [(para_idx, role, emotion, text)], 第一行当作标题。"""
+    items = []
+    lines = [l.strip() for l in text.replace("\r", "").split("\n") if l.strip()]
+    for pi, line in enumerate(lines):
+        pos = 0
+        for m in TAG_RE.finditer(line):
+            pre = line[pos:m.start()].strip()
+            if pre:
+                items.append((pi, NARRATOR, "", pre))
+            items.append((pi, m.group(1).strip(), (m.group(2) or "").strip(), m.group(3).strip()))
+            pos = m.end()
+        rest = line[pos:].strip()
+        if rest:
+            items.append((pi, NARRATOR, "", rest))
+    return items
+
+
+def strip_tags(text):
+    return TAG_RE.sub(lambda m: "“" + m.group(3) + "”", text)
+
+
+def split_long(s, limit=MAX_CHARS):
+    if len(s) <= limit:
+        return [s]
+    out, cur = [], ""
+    for sent in SENT_RE.findall(s):
+        sent = sent.strip()
+        if not sent:
+            continue
+        if len(cur) + len(sent) <= limit:
+            cur += sent
+        else:
+            if cur:
+                out.append(cur)
+            while len(sent) > limit:       # 无标点的超长句硬切
+                out.append(sent[:limit]); sent = sent[limit:]
+            cur = sent
+    if cur:
+        out.append(cur)
+    return out
+
+
+def build_pieces(items, roles):
+    pieces = []
+    for pi, role, emo, txt in items:
+        cfg = roles.get(role)
+        if cfg is None:
+            print(f"[警告] roles.json 里没有角色「{role}」,改用旁白音色")
+            cfg = roles[NARRATOR]
+        instruct = cfg["instruct"] + (f" 这句话的情绪：{emo}。" if emo else "")
+        for part in split_long(txt):
+            if re.search(r"[\w\u4e00-\u9fff]", part):
+                pieces.append(dict(para=pi, role=role, emotion=emo, speaker=cfg["speaker"], instruct=instruct, text=part))
+    return pieces
+
+
+def fmt_srt(t):
+    ms = int(round(t * 1000))
+    return f"{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d},{ms%1000:03d}"
+
+
+def write_wav(path, audio, sr):
+    import numpy as np
+    a = np.clip(audio, -1, 1)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((a * 32767).astype("<i2").tobytes())
+
+
+def read_wav(path):
+    import numpy as np
+    with wave.open(str(path), "rb") as w:
+        sr = w.getframerate()
+        return np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype("float32") / 32767, sr
+
+
+def load_model(size):
+    sys.path.insert(0, str(PLUGIN_DIR))
+    import torch
+    from qwen_tts import Qwen3TTSModel
+    src = MODEL_DIR / f"Qwen3-TTS-12Hz-{size}-CustomVoice"
+    if not src.exists():
+        from huggingface_hub import snapshot_download
+        print("首次使用,正在下载模型(约 4GB)…")
+        snapshot_download(f"Qwen/Qwen3-TTS-12Hz-{size}-CustomVoice", local_dir=str(src))
+    dev = "cuda:0" if torch.cuda.is_available() else "cpu"
+    return Qwen3TTSModel.from_pretrained(str(src), device_map=dev, dtype=torch.bfloat16, attn_implementation="sdpa")
+
+
+def synth(model, p, idx, cache_dir):
+    import numpy as np, torch
+    key = hashlib.md5(f"{p['speaker']}|{p['instruct']}|{p['text']}".encode("utf-8")).hexdigest()[:10]
+    f = cache_dir / f"{idx:04d}_{key}.wav"
+    if f.exists():
+        return read_wav(f)
+    n = len(p["text"])
+    lo, hi = max(0.3, n / 9), n / 2.2 + 1.5
+    cap = int(n * 6) + 80
+    best = None
+    for attempt in range(3):
+        torch.manual_seed(1234 + idx + attempt * 7919)
+        wavs, sr = model.generate_custom_voice(
+            text=p["text"], language=LANGUAGE, speaker=p["speaker"], instruct=p["instruct"],
+            max_new_tokens=cap, do_sample=True, top_p=0.95, top_k=50, temperature=0.9, repetition_penalty=1.05)
+        a = np.asarray(wavs[0], dtype="float32").reshape(-1)
+        dur = len(a) / sr
+        best = (a, sr)
+        if lo <= dur <= hi:
+            break
+        print(f"    时长 {dur:.1f}s 不合理,重试 {attempt+1}/3")
+    write_wav(f, *best)
+    return best
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("txt")
+    ap.add_argument("--roles", default=str(HERE / "roles.json"))
+    ap.add_argument("--limit", type=int, default=0, help="只做前 N 段")
+    ap.add_argument("--size", default="1.7B", choices=["0.6B", "1.7B"])
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--check", metavar="ORIGINAL_TXT", help="校验去标签后与原文逐字一致")
+    a = ap.parse_args()
+
+    txt_path = Path(a.txt).resolve()
+    text = txt_path.read_text(encoding="utf-8-sig")
+    roles = {k: v for k, v in json.loads(Path(a.roles).read_text(encoding="utf-8")).items() if not k.startswith("_")}
+
+    if a.check:
+        orig = Path(a.check).read_text(encoding="utf-8-sig")
+        norm = lambda s: re.sub(r"\s+", "", s)
+        ok = norm(strip_tags(text)) == norm(orig)
+        print("校验:", "标注后正文与原文一致 ✔" if ok else "不一致 ✘")
+        if not ok:
+            sys.exit(1)
+
+    items = parse(text)
+    pieces = build_pieces(items, roles)
+    if a.limit:
+        pieces = pieces[:a.limit]
+    print(f"共 {len(pieces)} 段,角色: {sorted({p['role'] for p in pieces})}")
+    if a.dry_run:
+        for i, p in enumerate(pieces, 1):
+            print(f"{i:3d} [{p['role']}/{p['speaker']}{'|'+p['emotion'] if p['emotion'] else ''}] {p['text'][:40]}")
+        return
+
+    out_dir = txt_path.parent / f"{txt_path.stem}_audio"
+    cache = out_dir / "_pieces"
+    cache.mkdir(parents=True, exist_ok=True)
+    model = load_model(a.size)
+
+    import numpy as np
+    chunks, srt, t, sr_out = [], [], 0.0, None
+    prev = None
+    for i, p in enumerate(pieces):
+        print(f"[{i+1}/{len(pieces)}] {p['role']}: {p['text'][:30]}")
+        audio, sr = synth(model, p, i, cache)
+        sr_out = sr
+        if prev is not None:
+            gap = GAP_TITLE if prev["para"] == 0 and p["para"] != 0 else GAP_PARA if p["para"] != prev["para"] else (GAP_SWITCH if p["role"] != prev["role"] else GAP_SAME)
+            chunks.append(np.zeros(int(gap * sr), dtype="float32")); t += gap
+        d = len(audio) / sr
+        srt.append(f"{i+1}\n{fmt_srt(t)} --> {fmt_srt(t+d)}\n{p['text']}\n")
+        chunks.append(audio); t += d
+        prev = p
+
+    wav = out_dir / f"{txt_path.stem}.wav"
+    write_wav(wav, np.concatenate(chunks), sr_out)
+    (out_dir / f"{txt_path.stem}.srt").write_text("\n".join(srt), encoding="utf-8")
+    if shutil.which("ffmpeg"):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-b:a", "128k", str(wav.with_suffix(".mp3"))])
+    print(f"\n完成,总时长 {t/60:.1f} 分钟\n输出目录: {out_dir}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,8 @@
+{
+  "_说明": "speaker 只能用 9 个预设之一: Aiden Dylan Eric Ono_Anna Ryan Serena Sohee Uncle_Fu Vivian。instruct 是该角色的基础语气,每句的【角色|情绪】会追加到后面。改音色只改这里。",
+  "旁白": {"speaker": "Uncle_Fu", "instruct": "用低沉、缓慢、略带紧张的语气讲述恐怖故事，吐字清晰。"},
+  "苏梦": {"speaker": "Vivian",   "instruct": "十六七岁的女高中生，声音清亮却很紧绷。"},
+  "肖津": {"speaker": "Serena",   "instruct": "四十多岁的女班主任，声音冷硬、干脆、不带感情。"},
+  "周东": {"speaker": "Dylan",    "instruct": "老实内向的男生，声音轻、语速慢。"},
+  "古晴": {"speaker": "Serena",   "instruct": "幽幽的少女声音，空灵、阴冷、气若游丝。"}
+}
