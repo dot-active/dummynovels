@@ -1,8 +1,9 @@
 {
- "_说明": "speaker 只能用 9 个预设之一: Aiden Dylan Eric Ono_Anna Ryan Serena Sohee Uncle_Fu Vivian。instruct 是该角色的基础语气,每句的【角色|情绪】会追加。想换声音只改这里;以后可加 ref_audio/ref_text 走克隆定音。",
+ "_说明": "speaker 只能用 9 个预设之一: Aiden Dylan Eric Ono_Anna Ryan Serena Sohee Uncle_Fu Vivian。instruct 是该角色的基础语气,每句的【角色|情绪】会追加。想换声音只改这里;以后可加 ref_audio/ref_text 走克隆定音。 ref_sample=设计声音样本名(不含.wav),设了就用克隆音色(情绪标签对克隆音色不起作用,只有预设音色会按情绪变化)。",
  "旁白": {
   "speaker": "Uncle_Fu",
-  "instruct": "用低沉、缓慢、略带紧张的语气讲述恐怖故事，吐字清晰。"
+  "instruct": "用低沉、缓慢、略带紧张的语气讲述恐怖故事，吐字清晰。",
+  "ref_sample": "12_中年女慈祥_v2"
  },
  "回囡": {
   "speaker": "Serena",
@@ -18,7 +19,8 @@
  },
  "苏梦": {
   "speaker": "Vivian",
-  "instruct": "十六七岁的女高中生，声音清亮却很紧绷。"
+  "instruct": "十六七岁的女高中生，声音清亮却很紧绷。",
+  "ref_sample": "01_少女清亮_v2"
  },
  "黄璐": {
   "speaker": "Ono_Anna",
@@ -26,7 +28,8 @@
  },
  "肖津": {
   "speaker": "Sohee",
-  "instruct": "四十多岁的女班主任，声音冷硬、干脆、不带感情。"
+  "instruct": "四十多岁的女班主任，声音冷硬、干脆、不带感情。",
+  "ref_sample": "13_老年女_v1"
  },
  "王秦": {
   "speaker": "Serena",

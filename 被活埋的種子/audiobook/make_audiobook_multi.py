@@ -29,6 +29,8 @@ LANGUAGE = "chinese"
 MAX_CHARS = 90
 GAP_SAME, GAP_SWITCH, GAP_PARA, GAP_TITLE = 0.20, 0.35, 0.80, 1.40
 NARRATOR = "旁白"
+# design_samples.py 试听样本朗读的句子(克隆时作为参考文本)
+REF_TEXT_DEFAULT = "深夜，操场上传来铲土的声音。她的座位旁边，墙里伸出了一只手。没有人敢说话。"
 
 TAG_RE = re.compile(r"【([^|】]+)(?:\|([^】]*))?】\s*[“\"]([^”\"]*)[”\"]")
 SENT_RE = re.compile(r"[^。！？!?…；;\n]+[。！？!?…；;]*[”’」』）)]*|[。！？!?…]+")
@@ -88,7 +90,8 @@ def build_pieces(items, roles):
         instruct = cfg["instruct"] + (f" 这句话的情绪：{emo}。" if emo else "")
         for part in split_long(txt):
             if re.search(r"[\w\u4e00-\u9fff]", part):
-                pieces.append(dict(para=pi, role=role, emotion=emo, speaker=cfg["speaker"], instruct=instruct, text=part))
+                pieces.append(dict(para=pi, role=role, emotion=emo, speaker=cfg["speaker"], instruct=instruct, text=part,
+                                   ref=cfg.get("ref_sample"), ref_text=cfg.get("ref_text", REF_TEXT_DEFAULT)))
     return pieces
 
 
@@ -112,34 +115,54 @@ def read_wav(path):
         return np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype("float32") / 32767, sr
 
 
-def load_model(size):
+def resolve_ref(name):
+    """找到并保存参考音频: audiobook/voices/<name>.wav,没有就从桌面 voice_design_samples 复制过来。"""
+    dst = HERE / "voices" / f"{name}.wav"
+    if dst.exists():
+        return dst
+    for d in (Path.home() / "Desktop", Path.home() / "OneDrive" / "Desktop"):
+        f = d / "voice_design_samples" / f"{name}.wav"
+        if f.exists():
+            dst.parent.mkdir(exist_ok=True); shutil.copy(f, dst)
+            print(f"已把参考音频存入 {dst}")
+            return dst
+    sys.exit(f"找不到参考音频 {name}.wav:请放到 {dst} ,或先运行 design_samples.bat 生成。")
+
+
+def load_model(size, kind):
     sys.path.insert(0, str(PLUGIN_DIR))
     import torch
     from qwen_tts import Qwen3TTSModel
-    src = MODEL_DIR / f"Qwen3-TTS-12Hz-{size}-CustomVoice"
+    src = MODEL_DIR / f"Qwen3-TTS-12Hz-{size}-{kind}"
     if not src.exists():
         from huggingface_hub import snapshot_download
-        print("首次使用,正在下载模型(约 4GB)…")
-        snapshot_download(f"Qwen/Qwen3-TTS-12Hz-{size}-CustomVoice", local_dir=str(src))
+        print(f"首次使用 {kind} 模型,正在下载…")
+        snapshot_download(f"Qwen/Qwen3-TTS-12Hz-{size}-{kind}", local_dir=str(src))
     dev = "cuda:0" if torch.cuda.is_available() else "cpu"
     return Qwen3TTSModel.from_pretrained(str(src), device_map=dev, dtype=torch.bfloat16, attn_implementation="sdpa")
 
 
-def synth(model, p, idx, cache_dir):
+def synth(model, p, idx, cache_dir, prompts):
     import numpy as np, torch
-    key = hashlib.md5(f"{p['speaker']}|{p['instruct']}|{p['text']}".encode("utf-8")).hexdigest()[:10]
+    clone = bool(p["ref"])
+    ident = f"clone:{p['ref']}" if clone else f"{p['speaker']}|{p['instruct']}"
+    key = hashlib.md5(f"{ident}|{p['text']}".encode("utf-8")).hexdigest()[:10]
     f = cache_dir / f"{idx:04d}_{key}.wav"
     if f.exists():
         return read_wav(f)
+    if clone and p["ref"] not in prompts:
+        prompts[p["ref"]] = model.create_voice_clone_prompt(ref_audio=str(resolve_ref(p["ref"])), ref_text=p["ref_text"])
     n = len(p["text"])
     lo, hi = max(0.3, n / 9), n / 2.2 + 1.5
     cap = int(n * 6) + 80
     best = None
     for attempt in range(3):
         torch.manual_seed(1234 + idx + attempt * 7919)
-        wavs, sr = model.generate_custom_voice(
-            text=p["text"], language=LANGUAGE, speaker=p["speaker"], instruct=p["instruct"],
-            max_new_tokens=cap, do_sample=True, top_p=0.95, top_k=50, temperature=0.9, repetition_penalty=1.05)
+        kw = dict(max_new_tokens=cap, do_sample=True, top_p=0.95, top_k=50, temperature=0.9, repetition_penalty=1.05)
+        if clone:
+            wavs, sr = model.generate_voice_clone(text=p["text"], language=LANGUAGE, voice_clone_prompt=prompts[p["ref"]], **kw)
+        else:
+            wavs, sr = model.generate_custom_voice(text=p["text"], language=LANGUAGE, speaker=p["speaker"], instruct=p["instruct"], **kw)
         a = np.asarray(wavs[0], dtype="float32").reshape(-1)
         dur = len(a) / sr
         best = (a, sr)
@@ -172,27 +195,39 @@ def main():
         if not ok:
             sys.exit(1)
 
-    items = parse(text)
-    pieces = build_pieces(items, roles)
+    pieces = build_pieces(parse(text), roles)
     if a.limit:
         pieces = pieces[:a.limit]
     print(f"共 {len(pieces)} 段,角色: {sorted({p['role'] for p in pieces})}")
     if a.dry_run:
         for i, p in enumerate(pieces, 1):
-            print(f"{i:3d} [{p['role']}/{p['speaker']}{'|'+p['emotion'] if p['emotion'] else ''}] {p['text'][:40]}")
+            who = f"克隆:{p['ref']}" if p["ref"] else p["speaker"]
+            print(f"{i:3d} [{p['role']}/{who}{'|'+p['emotion'] if p['emotion'] else ''}] {p['text'][:40]}")
         return
 
     out_dir = txt_path.parent / f"{txt_path.stem}_audio"
     cache = out_dir / "_pieces"
     cache.mkdir(parents=True, exist_ok=True)
-    model = load_model(a.size)
 
-    import numpy as np
-    chunks, srt, t, sr_out = [], [], 0.0, None
-    prev = None
+    import numpy as np, gc, torch
+    results = [None] * len(pieces)
+    for kind, is_clone in (("CustomVoice", False), ("Base", True)):     # 先预设音色,再克隆音色;一次只占一个模型的显存
+        idxs = [i for i, p in enumerate(pieces) if bool(p["ref"]) == is_clone]
+        if not idxs:
+            continue
+        print(f"\n== 使用 {kind} 模型,{len(idxs)} 段 ==")
+        model, prompts = load_model(a.size, kind), {}
+        for n, i in enumerate(idxs, 1):
+            p = pieces[i]
+            print(f"[{n}/{len(idxs)}] {p['role']}: {p['text'][:30]}")
+            results[i] = synth(model, p, i, cache, prompts)
+        del model, prompts; gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+    chunks, srt, t, sr_out, prev = [], [], 0.0, None, None
     for i, p in enumerate(pieces):
-        print(f"[{i+1}/{len(pieces)}] {p['role']}: {p['text'][:30]}")
-        audio, sr = synth(model, p, i, cache)
+        audio, sr = results[i]
         sr_out = sr
         if prev is not None:
             gap = GAP_TITLE if prev["para"] == 0 and p["para"] != 0 else GAP_PARA if p["para"] != prev["para"] else (GAP_SWITCH if p["role"] != prev["role"] else GAP_SAME)
