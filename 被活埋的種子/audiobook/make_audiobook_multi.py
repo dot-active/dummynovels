@@ -88,6 +88,8 @@ def pick_mode(cfg, emo):
     - 旁白等设了 fixed_mode 的角色固定用该方式
     - 只有设了 design_desc(你听过并认可的描述)的角色才会用 design,避免没把关过的角色声音乱飘
     - 设了 ref_sample 才能 clone,否则退回预设音色"""
+    if EMO_MAP.get("force_mode"):
+        return EMO_MAP["force_mode"]
     if cfg.get("fixed_mode"):
         return cfg["fixed_mode"]
     mode = "design"
