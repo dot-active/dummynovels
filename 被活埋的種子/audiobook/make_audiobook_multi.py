@@ -80,6 +80,29 @@ def split_long(s, limit=MAX_CHARS):
     return out
 
 
+EMO_MAP = json.loads((HERE / "emotion_map.json").read_text(encoding="utf-8"))
+
+
+def pick_mode(cfg, emo):
+    """决定用哪种方式生成: clone / custom / design。
+    - 旁白等设了 fixed_mode 的角色固定用该方式
+    - 只有设了 design_desc(你听过并认可的描述)的角色才会用 design,避免没把关过的角色声音乱飘
+    - 设了 ref_sample 才能 clone,否则退回预设音色"""
+    if cfg.get("fixed_mode"):
+        return cfg["fixed_mode"]
+    mode = "design"
+    if emo:
+        for m in ("clone", "custom", "design"):
+            if any(k in emo for k in EMO_MAP[m]):
+                mode = m
+                break
+    if mode == "clone" and not cfg.get("ref_sample"):
+        mode = "custom"
+    if mode == "design" and not cfg.get("design_desc"):
+        mode = "custom"
+    return mode
+
+
 def build_pieces(items, roles):
     pieces = []
     for pi, role, emo, txt in items:
@@ -91,7 +114,9 @@ def build_pieces(items, roles):
         for part in split_long(txt):
             if re.search(r"[\w\u4e00-\u9fff]", part):
                 pieces.append(dict(para=pi, role=role, emotion=emo, speaker=cfg["speaker"], instruct=instruct, text=part,
-                                   ref=cfg.get("ref_sample"), ref_text=cfg.get("ref_text", REF_TEXT_DEFAULT)))
+                                   mode=pick_mode(cfg, emo), ref=cfg.get("ref_sample"),
+                                   ref_text=cfg.get("ref_text", REF_TEXT_DEFAULT),
+                                   design=cfg.get("design_desc", "") + (f" 这句话的情绪：{emo}。" if emo else "")))
     return pieces
 
 
@@ -144,8 +169,8 @@ def load_model(size, kind):
 
 def synth(model, p, idx, cache_dir, prompts):
     import numpy as np, torch
-    clone = bool(p["ref"])
-    ident = f"clone:{p['ref']}" if clone else f"{p['speaker']}|{p['instruct']}"
+    clone = p["mode"] == "clone"
+    ident = {"clone": f"clone:{p['ref']}", "design": f"design:{p['design']}"}.get(p["mode"], f"{p['speaker']}|{p['instruct']}")
     key = hashlib.md5(f"{ident}|{p['text']}".encode("utf-8")).hexdigest()[:10]
     f = cache_dir / f"{idx:04d}_{key}.wav"
     if f.exists():
@@ -159,7 +184,9 @@ def synth(model, p, idx, cache_dir, prompts):
     for attempt in range(3):
         torch.manual_seed(1234 + idx + attempt * 7919)
         kw = dict(max_new_tokens=cap, do_sample=True, top_p=0.95, top_k=50, temperature=0.9, repetition_penalty=1.05)
-        if clone:
+        if p["mode"] == "design":
+            wavs, sr = model.generate_voice_design(text=p["text"], language=LANGUAGE, instruct=p["design"], **kw)
+        elif clone:
             wavs, sr = model.generate_voice_clone(text=p["text"], language=LANGUAGE, voice_clone_prompt=prompts[p["ref"]], **kw)
         else:
             wavs, sr = model.generate_custom_voice(text=p["text"], language=LANGUAGE, speaker=p["speaker"], instruct=p["instruct"], **kw)
@@ -201,7 +228,7 @@ def main():
     print(f"共 {len(pieces)} 段,角色: {sorted({p['role'] for p in pieces})}")
     if a.dry_run:
         for i, p in enumerate(pieces, 1):
-            who = f"克隆:{p['ref']}" if p["ref"] else p["speaker"]
+            who = {"clone": f"克隆:{p['ref']}", "design": "设计"}.get(p["mode"], p["speaker"])
             print(f"{i:3d} [{p['role']}/{who}{'|'+p['emotion'] if p['emotion'] else ''}] {p['text'][:40]}")
         return
 
@@ -211,8 +238,8 @@ def main():
 
     import numpy as np, gc, torch
     results = [None] * len(pieces)
-    for kind, is_clone in (("CustomVoice", False), ("Base", True)):     # 先预设音色,再克隆音色;一次只占一个模型的显存
-        idxs = [i for i, p in enumerate(pieces) if bool(p["ref"]) == is_clone]
+    for kind, mode in (("CustomVoice", "custom"), ("Base", "clone"), ("VoiceDesign", "design")):   # 一次只占一个模型的显存
+        idxs = [i for i, p in enumerate(pieces) if p["mode"] == mode]
         if not idxs:
             continue
         print(f"\n== 使用 {kind} 模型,{len(idxs)} 段 ==")
