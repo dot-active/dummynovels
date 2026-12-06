@@ -173,7 +173,7 @@ def load_model(size, kind):
 def synth(model, p, idx, cache_dir, prompts):
     import numpy as np, torch
     clone = p["mode"] == "clone"
-    ident = {"clone": f"clone:{p['ref']}", "design": f"design:{p['design']}"}.get(p["mode"], f"{p['speaker']}|{p['instruct']}")
+    ident = {"clone": f"clone:{p['ref']}", "design": f"design:{p['design']}"}.get(p["mode"], f"{p['speaker']}|{p['instruct']}|stable2")
     key = hashlib.md5(f"{ident}|{p['text']}".encode("utf-8")).hexdigest()[:10]
     f = cache_dir / f"{idx:04d}_{key}.wav"
     if f.exists():
@@ -187,7 +187,7 @@ def synth(model, p, idx, cache_dir, prompts):
     for attempt in range(3):
         torch.manual_seed(1234 + idx + attempt * 7919)
         kw = dict(max_new_tokens=cap, do_sample=True, top_p=0.95, top_k=50, temperature=0.9, repetition_penalty=1.05)
-        if clone:                                # 克隆(旁白)要音色稳: 降低随机性,同一章内用同一个种子
+        if p["mode"] in ("clone", "custom"):     # 要音色稳: 降低随机性,所有句子用同一个种子(重试才换)
             kw.update(top_p=0.9, top_k=30, temperature=0.6)
             torch.manual_seed(1234 + attempt * 7919)
         if p["mode"] == "design":
