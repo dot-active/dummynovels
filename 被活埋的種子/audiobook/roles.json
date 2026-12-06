@@ -143,16 +143,18 @@
   "instruct": "十六岁的男生，声音内向、紧张，后来变冷。"
  },
  "周东": {
-  "speaker": "Dylan",
+  "speaker": "Aiden",
   "instruct": "十六岁的老实男生，声音轻、语速慢、胆小。"
  },
  "常迪": {
-  "speaker": "Eric",
+  "speaker": "Ryan",
   "instruct": "十六岁的男生，声音平淡、面无表情、阴郁。"
  },
  "园丁": {
   "speaker": "Uncle_Fu",
-  "instruct": "低沉阴冷的男人，满意地自言自语。"
+  "instruct": "低沉阴冷的男人，满意地自言自语。",
+  "ref_sample": "08_中年男沙哑_v2",
+  "fixed_mode": "clone"
  },
  "男友": {
   "speaker": "Aiden",

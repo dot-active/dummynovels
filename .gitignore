@@ -1,1 +1,5 @@
 videos/
+
+# audiobook: generated audio and reference voices
+被活埋的種子/audiobook/**/*_audio/
+被活埋的種子/audiobook/voices/
