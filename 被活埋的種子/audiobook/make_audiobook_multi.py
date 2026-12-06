@@ -29,6 +29,7 @@ LANGUAGE = "chinese"
 MAX_CHARS = 90
 GAP_SAME, GAP_SWITCH, GAP_PARA, GAP_TITLE = 0.20, 0.35, 0.80, 1.40
 NARRATOR = "旁白"
+TAIL_PAD = 2.0   # 每章结尾留白(秒)
 # design_samples.py 试听样本朗读的句子(克隆时作为参考文本)
 REF_TEXT_DEFAULT = "深夜，操场上传来铲土的声音。她的座位旁边，墙里伸出了一只手。没有人敢说话。"
 
@@ -88,10 +89,10 @@ def pick_mode(cfg, emo):
     - 旁白等设了 fixed_mode 的角色固定用该方式
     - 只有设了 design_desc(你听过并认可的描述)的角色才会用 design,避免没把关过的角色声音乱飘
     - 设了 ref_sample 才能 clone,否则退回预设音色"""
+    if cfg.get("fixed_mode"):                # 角色自己的固定方式(如旁白克隆)优先于全局 force_mode
+        return cfg["fixed_mode"]
     if EMO_MAP.get("force_mode"):
         return EMO_MAP["force_mode"]
-    if cfg.get("fixed_mode"):
-        return cfg["fixed_mode"]
     mode = "design"
     if emo:
         for m in ("clone", "custom", "design"):
@@ -186,6 +187,9 @@ def synth(model, p, idx, cache_dir, prompts):
     for attempt in range(3):
         torch.manual_seed(1234 + idx + attempt * 7919)
         kw = dict(max_new_tokens=cap, do_sample=True, top_p=0.95, top_k=50, temperature=0.9, repetition_penalty=1.05)
+        if clone:                                # 克隆(旁白)要音色稳: 降低随机性,同一章内用同一个种子
+            kw.update(top_p=0.9, top_k=30, temperature=0.6)
+            torch.manual_seed(1234 + attempt * 7919)
         if p["mode"] == "design":
             wavs, sr = model.generate_voice_design(text=p["text"], language=LANGUAGE, instruct=p["design"], **kw)
         elif clone:
@@ -267,6 +271,7 @@ def main():
         prev = p
 
     wav = out_dir / f"{txt_path.stem}.wav"
+    chunks.append(np.zeros(int(TAIL_PAD * sr_out), dtype="float32"))     # 结尾留白,避免最后一个字被截断
     write_wav(wav, np.concatenate(chunks), sr_out)
     (out_dir / f"{txt_path.stem}.srt").write_text("\n".join(srt), encoding="utf-8")
     if shutil.which("ffmpeg"):
