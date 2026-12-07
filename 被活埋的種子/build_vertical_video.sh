@@ -3,7 +3,7 @@
 # 按「竖版短视频_熬药的老太太.md」剪辑：图片推拉 + 旁白 + 配音字幕 + 音效和配乐。
 #
 # 素材在 被活埋的種子/videos/熬药的老太太/：
-#   01a 01b 02–07.jpeg     镜头图（08 是黑屏）
+#   00.jpg（横图）01a 01b_new 02–07.jpeg 镜头图（08 是黑屏）
 #   01-07.wav               01–07 的全部旁白（一条录音，最后一秒不用）
 #   possessed-laugh*.mp3    08 老太太的笑声
 #   片尾卡：../../cover.jpg（书封）＋ ../v1/01-26.wav 里「比鬼更可怕的东西是什么？……答案，在最后一章。」
@@ -34,6 +34,7 @@ WAV="$V/01-07.wav"; LAUGH=$(ls "$V"/*possessed-laugh* 2>/dev/null | head -1 || t
 COVER="$HERE/cover.jpg"; ENDWAV="$HERE/videos/v1/01-26.wav"
 for x in "$WAV" "$LAUGH" "$COVER" "$ENDWAV"; do [ -n "$x" ] && [ -f "$x" ] || { echo "缺少素材：${x:-possessed-laugh*.mp3}"; exit 1; }; done
 f() { awk "BEGIN{printf \"%.3f\", $*}"; }
+img() { case $1 in 00) echo "$V/00.jpg" ;; 01b) echo "$V/01b_new.jpeg" ;; *) echo "$V/$1.jpeg" ;; esac; }   # 00 是横图；01b 用新图
 dur() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
 
 GAP=0.6         # 同一镜头里两句之间最多停多久（秒）
@@ -45,7 +46,9 @@ GAP_LONG=0.9    # 标了 + 的地方最多停多久
 SHOTS=(
 # 01a 一直念到「四麻子」；「熬！」（录音里最响的一下，11.83 秒）一出口才硬切 01b＋重音＋晃动。
 # 01a 的说完后留白 0.29 = 「四麻子」和「熬」之间原本的停顿，保证切镜正好落在「熬」上。
-"01a 1.00 1.18 .90 .05  0.00 0.29  0.00-1.90 2.09-2.51 2.77-3.03 3.34-3.68 3.83-5.20 +6.16-8.92 +9.92-11.54"
+# 00：「大麻子上吊，二麻子瞧。」配教室里吊着的双脚（横图，裁成竖版）；「三麻子」开口前切到 01a。
+"00  1.00 1.12 .50 .00  0.00 0.45  0.00-1.90 2.09-2.51 2.77-3.03 3.34-3.68 3.83-5.20"
+"01a 1.00 1.18 .90 .05  0.45 0.29  6.16-8.92 +9.92-11.54"
 "01b 1.15 1.24 .50 .10  0.00 1.30  11.83-12.40"
 "02  1.00 1.12 .30 .40  0.30 0.40  14.09-15.27 15.52-17.65"
 "03  1.00 1.10 .60 .40  0.30 0.50  18.79-19.86 20.05-21.73"
@@ -59,7 +62,7 @@ CLIPS=()   # 旁白片段：录音起 录音止 成片里的位置
 t=0
 for row in "${SHOTS[@]}"; do
   set -- $row; n=$1; lead=$6; tail=$7; shift 7
-  [ -f "$V/$n.jpeg" ] || { echo "缺少 $V/$n.jpeg"; exit 1; }
+  [ -f "$(img $n)" ] || { echo "缺少 $(img $n)"; exit 1; }
   S[$n]=$t; cur=$(f "$t + $lead"); prev=""; i=0
   for seg in "$@"; do
     cap=$GAP; case $seg in +*) cap=$GAP_LONG; seg=${seg#+} ;; esac
@@ -86,7 +89,7 @@ echo "总长：${TOTAL} 秒"
 ts() { awk -v x="$1" 'BEGIN{h=int(x/3600); m=int((x-h*3600)/60); s=x-h*3600-m*60; printf "%d:%02d:%05.2f", h, m, s}'; }
 : > "$B/subs.tsv"
 vs() { # 镜头 第几段 到第几段 样式 文字
-  local st; st=$(f "${P[$1.$2]} - 0.10"); [ "$1.$2" = "01a.0" ] && st=0   # 第一帧就要有字
+  local st; st=$(f "${P[$1.$2]} - 0.10"); [ "$1.$2" = "00.0" ] && st=0   # 第一帧就要有字
   printf '%s\t%s\t%s\t%s\n' "$st" "$(f "${E[$1.$3]} + 0.30")" "$4" "$5" >> "$B/subs.tsv"; }
 
 cat > "$B/subs.ass" <<'EOF'
@@ -109,12 +112,12 @@ Style: ELang,Malgun Gothic,36,&H00BBBBBB,&H00FFFFFF,&H00000000,&H96000000,0,0,0,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 EOF
-vs 01a 0 0 Sub '大麻子上吊，'
-vs 01a 1 4 Sub '二麻子瞧。'
-vs 01a 5 5 Sub '三麻子买药……'
+vs 00  0 0 Sub '大麻子上吊，'
+vs 00  1 4 Sub '二麻子瞧。'
+vs 01a 0 0 Sub '三麻子买药……'
 # 「四麻子熬！」从「四」开口就出现，切到 01b（「熬」）那一下字幕猛地放大再弹回
-POP=$(awk -v a="${S[01b]}" -v b="${P[01a.6]}" 'BEGIN{printf "%d", (a-b+0.1)*1000}')
-printf '%s\t%s\t%s\t%s\n' "$(f "${P[01a.6]} - 0.10")" "$(f "${E[01b.0]} + 0.30")" Big \
+POP=$(awk -v a="${S[01b]}" -v b="${P[01a.1]}" 'BEGIN{printf "%d", (a-b+0.1)*1000}')
+printf '%s\t%s\t%s\t%s\n' "$(f "${P[01a.1]} - 0.10")" "$(f "${E[01b.0]} + 0.30")" Big \
   "{\\t($POP,$((POP+1)),\\fscx150\\fscy150)\\t($((POP+1)),$((POP+180)),\\fscx100\\fscy100)}四麻子熬！" >> "$B/subs.tsv"
 vs 02  0 0 Sub '一个星期前，'
 vs 02  1 1 Sub '她从精神病院逃了出来'
@@ -149,9 +152,31 @@ FPS=30; vin=(); vf=""; k=0
 for row in "${SHOTS[@]}"; do
   set -- $row; n=$1; zs=$2; ze=$3; cx=$4; cy=$5
   N=$(awk -v d="${D[$n]}" -v r=$FPS 'BEGIN{printf "%d", d*r+0.5}'); L=$((N-1))
-  vin+=(-i "$V/$n.jpeg")
+  vin+=(-i "$(img $n)")
   z="$zs+($ze-$zs)*on/$L"; extra=""
+  src="scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840"
+  fr() { awk -v x="$1" -v r=$FPS 'BEGIN{printf "%d", x*r+0.5}'; }
+  rel() { f "$1 - ${S[$n]}"; }   # 换算成镜头内的时间
   case $n in
+    # 00：横图裁成竖版，以吊着的双脚为中心（横向 60% 处）。慢慢推近脚，画面像吊着的人一样轻轻摆；
+    #     「二麻子」开口前光暗一下，同时跳近一步。
+    00)  src="scale=-2:3840,crop=2160:3840:'iw*0.60-1080':0"
+         P1=$(rel ${P[00.1]})
+         z="1+0.12*on/$L+0.04*gte(on,$(fr $P1))"
+         BR="0.04*sin(t*23)*sin(t*5.3)-0.55*between(t,$(f "$P1 - 0.08"),$(f "$P1 + 0.02"))-0.35*between(t,3.95,4.03)"
+         extra=",crop=1040:1846:'20+16*sin(t*1.4)':'37+4*sin(t*2.8)',scale=1080:1920"
+         extra+=",eq=eval=frame:brightness='$BR',vignette=angle='PI/4.5+0.08*sin(t*5)':eval=frame" ;;
+    # 01A：「三麻子买药……四麻子」——
+    #   ① 「四麻子」再往她脸上跳近一步；
+    #   ② 灯泡明暗闪烁：一直有轻微抖动；「买药」后的停顿里灯先闪一下再几乎灭掉，「四」一出口灯猛地亮回来；
+    #   ③ 轻微手持晃动＋暗角呼吸。
+    01a) E5=$(rel ${E[01a.0]}); P6=$(rel ${P[01a.1]})
+         z="1+0.10*on/$L+0.06*gte(on,$(fr $P6))"
+         BR="0.05*sin(t*29)*sin(t*6.7)-0.50*between(t,$(f "$E5 + 0.12"),$(f "$E5 + 0.18"))"
+         BR+="-0.85*between(t,$(f "$E5 + 0.32"),$(f "$P6 - 0.04"))+0.18*between(t,$(f "$P6 - 0.04"),$(f "$P6 + 0.06"))"
+         BR+="-0.45*between(t,$(f "$P6 + 0.90"),$(f "$P6 + 0.96"))"
+         extra=",crop=1040:1846:'20+12*sin(t*1.3)+6*sin(t*3.1)':'37+14*sin(t*1.1+1)+6*sin(t*2.7)',scale=1080:1920"
+         extra+=",eq=eval=frame:brightness='$BR',vignette=angle='PI/4.5+0.08*sin(t*5)':eval=frame" ;;
     # 01B：「四」一出来就硬切，画面从 100% 猛地放大到 115%，再抖几下
     01b) z="if(lt(on,4),1+0.0375*on,1.15+0.09*(on-4)/$((L-4)))"
          extra=",crop=1040:1846:'20+18*sin(n*2.1)*max(0,1-n/14)':'37+30*cos(n*2.7)*max(0,1-n/14)',scale=1080:1920" ;;
@@ -163,7 +188,7 @@ for row in "${SHOTS[@]}"; do
     # 07：手越伸越近（越来越快）
     07)  z="$zs+($ze-$zs)*pow(on/$L,1.6)" ;;
   esac
-  vf+="[$k:v]scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,"
+  vf+="[$k:v]$src,"
   vf+="zoompan=z='$z':x='(iw-iw/zoom)*$cx':y='(ih-ih/zoom)*$cy':d=$N:s=1080x1920:fps=$FPS$extra,setsar=1[v$n];"
   k=$((k+1))
 done
@@ -201,9 +226,11 @@ STOP=$(f "${E[05.1]} + 0.15")       # 05「发现了正在熬药的她」说完�
 opt "$(sfx music-box)"        "$TRIM,atrim=0:$S1b,asetpts=PTS-STARTPTS,volume=0.22,afade=t=out:st=$(f "$S1b - 0.08"):d=0.08" 0
 # 片尾卡：八音盒再轻轻响起，淡出到结束
 opt "$(sfx music-box)"        "$TRIM,atrim=0:${D[end]},asetpts=PTS-STARTPTS,volume=0.18,afade=t=in:d=0.8,afade=t=out:st=$(f "${D[end]} - 1.5"):d=1.5" "${S[end]}"
-opt "$(sfx stirring-the-pot)" "atrim=0:$S2,asetpts=PTS-STARTPTS,volume=0.7,afade=t=out:st=$(f "$S2 - 0.1"):d=0.1" 0
+# 搅锅声从切到 01a（她在搅锅）开始；00 吊脚那一段只有八音盒、底噪和一声刮擦（像绳子吱呀）
+S1a=${S[01a]}
+opt "$(sfx stirring-the-pot)" "atrim=0:$(f "$S2 - $S1a"),asetpts=PTS-STARTPTS,volume=0.7,afade=t=in:d=0.05,afade=t=out:st=$(f "$S2 - $S1a - 0.1"):d=0.1" "$S1a"
 opt "$(sfx metal-scrape)"     "$TRIM,volume=0.55" 0.05
-opt "$(sfx metal-scrape)"     "$TRIM,volume=0.45" 6.0
+opt "$(sfx metal-scrape)"     "$TRIM,volume=0.5" "$(f "$S1a + 0.05")"
 opt "$(sfx impact-hit)"       "$TRIM,volume=1.0" "$(f "$S1b - 0.02")"
 # 底噪：01–05 铺满，06 慢慢收掉，07 只剩人声
 AMB=$(sfx ambient-horror)
@@ -256,7 +283,7 @@ Dialogue: 0,0:00:00.00,0:00:01.00,Big,,0,0,0,,{\pos(540,1110)}熬药的老太太
 Dialogue: 0,0:00:00.00,0:00:01.00,Red,,0,0,0,,{\pos(540,1260)}锅里是消失的老师
 Dialogue: 0,0:00:00.00,0:00:01.00,Small,,0,0,0,,{\pos(540,1380)}《被活埋的种子》
 EOF
-ffmpeg -hide_banner -loglevel error -y -i "$V/01b.jpeg" \
+ffmpeg -hide_banner -loglevel error -y -i "$(img 01b)" \
   -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,subtitles=cover.ass:fontsdir=fonts" \
   -frames:v 1 -q:v 2 "$V/熬药的老太太_封面.jpg"
 
