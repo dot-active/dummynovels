@@ -20,6 +20,8 @@ from pathlib import Path
 DEFAULT_NEG = ("text, letters, watermark, logo, signature, gore, blood, corpse, nudity, "
                "cartoon, anime, 3d render, extra fingers, deformed hands")
 
+TITLES = {}   # 镜头编号 -> 标题（"#### 镜头 01　王熙凤" 里编号后面的文字），--name-by-title 时用作文件名
+
 def parse_md(path):
     """返回 [(镜头编号, 提示词)]，另外把缩略图提示词编号为 thumb。"""
     text = Path(path).read_text(encoding="utf-8")
@@ -28,9 +30,10 @@ def parse_md(path):
     i = 0
     while i < len(lines):
         line = lines[i]
-        m = re.match(r"^#### 镜头 (\d+)", line)
+        m = re.match(r"^#### 镜头 (\d+)(.*)", line)
         if m:
             current = m.group(1)
+            TITLES[current] = re.sub(r"^[\s　:：|｜\-—]+", "", m.group(2)).strip()
         elif re.match(r"^## .*缩略图", line):
             current = "thumb"
         elif re.match(r"^## ", line):
@@ -134,6 +137,8 @@ def main():
     ap.add_argument("--only", help="只生成这些镜头，例如 03,09,thumb")
     ap.add_argument("--prefix", help="输出文件名前缀，默认用小说文件夹名")
     ap.add_argument("--no-negative", action="store_true", help="不改动工作流里的反向提示词")
+    ap.add_argument("--name-by-title", action="store_true",
+                    help="输出文件名用标题代替编号，例如「#### 镜头 01　王熙凤」存成 王熙凤_00001_.png")
     ap.add_argument("--list", action="store_true", help="只列出提示词，不生成")
     a = ap.parse_args()
 
@@ -170,7 +175,7 @@ def main():
         for k in range(a.batch):
             seed = a.seed + base + k          # 种子只跟镜头编号有关：单独重跑某个镜头也能得到同一张图
             job = build(wf, pos_id, neg_id, prompt, None if a.no_negative else negative,
-                        seed, a.width, a.height, f"{prefix}/{name}")
+                        seed, a.width, a.height, f"{prefix}/{(TITLES.get(name) if a.name_by_title else None) or name}")
             try:
                 pid = post(a.server, job, client_id)
             except urllib.error.HTTPError as e:
