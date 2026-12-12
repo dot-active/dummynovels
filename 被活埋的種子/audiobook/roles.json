@@ -8,7 +8,9 @@
  },
  "回囡": {
   "speaker": "Ono_Anna",
-  "instruct": "三十岁左右的年轻女教师，声音温和清晰，遇事会发抖。"
+  "instruct": "三十岁左右的年轻女教师，声音温和清晰，遇事会发抖。",
+  "ref_sample": "10_青年女温柔_v1",
+  "fixed_mode": "clone"
  },
  "方楚楚": {
   "speaker": "Ono_Anna",
@@ -44,7 +46,10 @@
  },
  "马大花": {
   "speaker": "Sohee",
-  "instruct": "四十多岁的女班主任，嗓门大、泼辣、爱吼。"
+  "instruct": "四十多岁的女班主任，嗓门大、泼辣、爱吼。",
+  "ref_sample": "19_马大花粗哑_v1",
+  "ref_text": "你们一个个的，耳朵都聋了是不是？我跟你们说了多少遍！谁再敢在我课上捣乱，就给我滚出去！",
+  "fixed_mode": "clone"
  },
  "索鑫": {
   "speaker": "Sohee",
@@ -107,8 +112,10 @@
   "instruct": "六十岁的老校长，声音苍老、圆滑、官腔。"
  },
  "张遥": {
-  "speaker": "Ryan",
-  "instruct": "四十多岁的男教导主任，声音严厉、傲慢。"
+  "speaker": "Uncle_Fu",
+  "instruct": "四十多岁的男教导主任，声音严厉、傲慢。",
+  "ref_sample": "07_中年男沉稳_v2",
+  "fixed_mode": "clone"
  },
  "贾实": {
   "speaker": "Aiden",
@@ -144,7 +151,10 @@
  },
  "周东": {
   "speaker": "Aiden",
-  "instruct": "十六岁的老实男生，声音轻、语速慢、胆小。"
+  "instruct": "十六岁的老实男生，声音轻、语速慢、胆小。",
+  "ref_sample": "周东_003首句",
+  "ref_text": "张老师，我最近发现常迪很反常，总是不停地买笔记本，早上也买，中午也买。我们根本用不了那么多笔记本。我觉得他买笔记本跟他那个座位有关。以前古晴就坐那里，后来上吊了…",
+  "fixed_mode": "clone"
  },
  "常迪": {
   "speaker": "Ryan",
